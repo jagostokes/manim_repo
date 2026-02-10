@@ -34,9 +34,14 @@ def main():
     )
     args = parser.parse_args()
 
-    # Read input
-    input_path = Path(args.input)
-    if input_path.is_file():
+    # Read input — treat as file path only if it looks like one and exists
+    try:
+        input_path = Path(args.input)
+        is_file = len(args.input) < 260 and input_path.is_file()
+    except OSError:
+        is_file = False
+
+    if is_file:
         description = input_path.read_text().strip()
     else:
         description = args.input
